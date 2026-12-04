@@ -5,10 +5,9 @@
 Bu şablonla yaptığın oyun, Oyunido sitesinde **arkadaşlarla birlikte** oynanır: biri özel oda kurar, kodu arkadaşlarına verir, birlikte oynarlar. İstersen **tek başına bilgisayara karşı** da oynanır. Tek kişilik bir oyun yapıyorsan diğer şablonlardan birini kullan.
 
 ## Başlarken
-1. Bu sayfada **Use this template → Create a new repository** de. Repoyu kendi hesabında **Private** olarak oluştur.
-   **Repo adı kuralı (zorunlu):** `adın_soyadın-oyunun_adı`, örneğin `berfin_toprak-renk_savasi`. Ayrıntılar [AGENTS.md](AGENTS.md) 2.9'da.
-2. Repo ayarlarından (**Settings → Collaborators**) asistanını collaborator olarak ekle.
-3. `game.json` dosyasını doldur: `slug`, `title`, `author` (takma adın), `category`, `orientation`, istersen `age`, `audience`, `benefits`, `skills`. Ve **`multiplayer`** (aşağıda).
+1. Sitede (https://oyunido.com) giriş yap ve **Oyun Atölyem** sayfasını (`/ogrenci`) aç. Yeni bir oyun başlat, fikrini yaz, bu şablonu seç ve **başlangıç paketini** indir. Paket bu şablonun kendisi: `game.json` senin oyunun için kısmen doldurulmuş, içinde bir de `OGRENCI.md` notu var. GitHub hesabı gerekmez.
+2. Paketi bir klasöre aç ve o klasörde çalış. Öğrenci değilsen bu sayfada **Code → Download ZIP** ile şablonu indir; bitince ZIP'i site sahibine gönder.
+3. `game.json` dosyasını tamamla (`slug` paketle hazır gelir, değiştirme): `title`, `author` (takma adın), `category`, `orientation`, istersen `age`, `audience`, `benefits`, `skills`. Ve **`multiplayer`** (aşağıda).
 4. Oyununu `game/` klasöründe yaz. `game/main.js` örnek oyun (Renk Kapmaca); onu silip kendi oyununu yazabilirsin.
 
 ## Çok oyunculu: `game.json` → `multiplayer`
@@ -47,7 +46,7 @@ npx serve game
 - `oyun-sdk.js` ve `oyun-mp.js` dosyalarını değiştirme.
 
 ## Teslim
-Diğer şablonlardaki gibi: repoyu asistanına transfer et; `oyun-team`'e taşındıktan sonra `main`'e her push oyunu yayınlar. Her durum [AGENTS.md](AGENTS.md) 2. bölümde.
+Diğer şablonlardaki gibi: `node scripts/check.mjs` çalıştır, oyun klasörünü ZIP yap ve **Oyun Atölyem**'de (`/ogrenci`) oyununun sayfasından yükle. Ayrıntılar [AGENTS.md](AGENTS.md) 2. bölümde.
 
 ---
 
@@ -55,10 +54,10 @@ Diğer şablonlardaki gibi: repoyu asistanına transfer et; `oyun-team`'e taşı
 
 Games made from this template are played on the Oyunido site **together with friends**: someone makes a private room, gives friends the code, and they play. With computer players they can also be played **alone**. For a single-player game, use one of the other templates.
 
-**Getting started:** as with the other templates (private repo named `firstname_lastname-game_name`, TA as collaborator, fill in `game.json`, write the game in `game/`). This template also needs **`game.json` → `multiplayer`**: `modes` (`pvp`, `pve`, `pvc`), `formats` (`"1v1"` … `"10v10"`, free-for-all like `"1v1v1"`, or `"coop4"` for `pve`; 1-10 per team, at most 20 players) and `bots` (computer players in empty seats; required for `pvc`, and with `pvc` or `pve` the game page offers **Play alone**).
+**Getting started:** as with the other templates (download the starter package from **Oyun Atölyem** (`/ogrenci`), finish `game.json` keeping its `slug`, write the game in `game/`). This template also needs **`game.json` → `multiplayer`**: `modes` (`pvp`, `pve`, `pvc`), `formats` (`"1v1"` … `"10v10"`, free-for-all like `"1v1v1"`, or `"coop4"` for `pve`; 1-10 per team, at most 20 players) and `bots` (computer players in empty seats; required for `pvc`, and with `pvc` or `pve` the game page offers **Play alone**).
 
 **How it works:** one player's game is the **host**: it runs the rules, moves everything, decides who won and sends the whole state to the others, which draw it and send their inputs to the host. If the host leaves, another player takes over from the last state. The site handles the room, teams, ready, reactions (no free chat) and play again. **`onStart` runs again on play again**, in the same page: reset everything there. API above and in section 5 of [AGENTS.md](AGENTS.md); `game/main.js` is a complete working example.
 
 **Testing:** `npx serve game`. Opened directly you play alone against computer players (`?format=2v2&mode=pvc` for another format). To test together, open two tabs of the same browser with `?room=test&players=2`; the first tab is the host. After a match ends there, reload the tabs to play again (only the solo preview restarts by itself). Run `node scripts/check.mjs` before handing in. Don't edit `oyun-sdk.js` or `oyun-mp.js`.
 
-**Handing in:** the same as the other templates, see section 2 of [AGENTS.md](AGENTS.md).
+**Handing in:** the same as the other templates: zip the game folder and upload it on your game's page in **Oyun Atölyem** (`/ogrenci`). See section 2 of [AGENTS.md](AGENTS.md).
